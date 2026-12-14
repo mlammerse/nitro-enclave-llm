@@ -1,0 +1,19 @@
+name: CBOM scan
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  cbom:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create CBOM
+        id: cbom
+        uses: cbomkit/cbomkit-action@main
+      - name: Upload CBOM
+        uses: actions/upload-artifact@v4
+        with:
+          name: CBOM
+          path: ${{ steps.cbom.outputs.pattern }}
